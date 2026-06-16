@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+  SÉVRIN — single locked palette. Dark theme only (page-theme-lock).
+  One accent: champagne gold. One radius scale. No second accent anywhere.
+*/
+@theme {
+  --color-bg: #0b0b0c; /* warm off-black, never pure #000 */
+  --color-surface: #131316; /* elevated tint, same family */
+  --color-surface-2: #1b1b1f;
+  --color-ink: #f5f3ee; /* warm off-white */
+  --color-muted: #a7a298; /* >= 4.5:1 on --color-bg */
+  --color-faint: #6f6b63;
+  --color-accent: #c8a96a; /* champagne gold */
+  --color-accent-press: #b8965a;
+  --color-line: rgba(200, 169, 106, 0.16); /* gold hairline */
+  --color-line-soft: rgba(245, 243, 238, 0.08);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius: 14px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #0b0b0c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Fixed, pointer-events-none film grain — premium texture, no scroll repaint cost */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion: collapse all CSS transitions/animations. JS motion is gated separately via useReducedMotion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
